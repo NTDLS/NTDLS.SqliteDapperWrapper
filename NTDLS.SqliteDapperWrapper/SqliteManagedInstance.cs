@@ -493,6 +493,122 @@ namespace NTDLS.SqliteDapperWrapper
 
         #endregion
 
+        #region Custom ordering and paging.
+
+        /// <summary>
+        /// Runs a script for one page: the total number of matching rows, and the rows of the requested page.
+        /// The script must contain a CUSTOM_PAGING block and should contain a CUSTOM_ORDER block (ideally with a
+        /// {tiebreaker} line so pages are stable). The count is taken by wrapping the script, with its custom blocks
+        /// removed, in SELECT COUNT(*) FROM (...), so the script must be a single SELECT statement (no CTE).
+        /// </summary>
+        /// <typeparam name="T">The row type.</typeparam>
+        /// <param name="textOrScriptName">SQL text or the name and path of an embedded resource file.</param>
+        /// <param name="param">Query parameters, or null.</param>
+        /// <param name="orderByFieldName">A field name listed in the CUSTOM_ORDER block, or null for its {default}.</param>
+        /// <param name="orderByDirection">"asc" or "desc", or null for the block's default (then ascending).</param>
+        /// <param name="pageSize">The page size, or null for the CUSTOM_PAGING block's DefaultPageSize.</param>
+        /// <param name="pageNumber">The 1-based page number, or null for the first page.</param>
+        public PagedResult<T> QueryPage<T>(string textOrScriptName, object? param,
+            string? orderByFieldName, string? orderByDirection, int? pageSize, int? pageNumber)
+        {
+            var query = ScriptHelpers.BuildPageQuery(SqlScriptLoader.LoadSqlScript(textOrScriptName),
+                orderByFieldName, orderByDirection, pageSize, pageNumber);
+
+            var total = NativeConnection.ExecuteScalar<int>(query.CountSql, param);
+
+            if (query.Window.Offset >= total)
+            {
+                return new PagedResult<T>([], query.Window.PageNumber, query.Window.PageSize, total);
+            }
+
+            var items = NativeConnection.Query<T>(query.PageSql, CreatePageParameters(param, query.Window), buffered: true).ToList();
+
+            return new PagedResult<T>(items, query.Window.PageNumber, query.Window.PageSize, total);
+        }
+
+        /// <summary>
+        /// Runs a script for one page: the total number of matching rows, and the rows of the requested page.
+        /// The script must contain a CUSTOM_PAGING block and should contain a CUSTOM_ORDER block (ideally with a
+        /// {tiebreaker} line so pages are stable). The count is taken by wrapping the script, with its custom blocks
+        /// removed, in SELECT COUNT(*) FROM (...), so the script must be a single SELECT statement (no CTE).
+        /// </summary>
+        /// <typeparam name="T">The row type.</typeparam>
+        /// <param name="textOrScriptName">SQL text or the name and path of an embedded resource file.</param>
+        /// <param name="param">Query parameters, or null.</param>
+        /// <param name="orderByFieldName">A field name listed in the CUSTOM_ORDER block, or null for its {default}.</param>
+        /// <param name="orderByDirection">"asc" or "desc", or null for the block's default (then ascending).</param>
+        /// <param name="pageSize">The page size, or null for the CUSTOM_PAGING block's DefaultPageSize.</param>
+        /// <param name="pageNumber">The 1-based page number, or null for the first page.</param>
+        public async Task<PagedResult<T>> QueryPageAsync<T>(string textOrScriptName, object? param,
+            string? orderByFieldName, string? orderByDirection, int? pageSize, int? pageNumber)
+        {
+            var query = ScriptHelpers.BuildPageQuery(SqlScriptLoader.LoadSqlScript(textOrScriptName),
+                orderByFieldName, orderByDirection, pageSize, pageNumber);
+
+            var total = await NativeConnection.ExecuteScalarAsync<int>(query.CountSql, param);
+
+            if (query.Window.Offset >= total)
+            {
+                return new PagedResult<T>([], query.Window.PageNumber, query.Window.PageSize, total);
+            }
+
+            var items = await NativeConnection.QueryAsync<T>(query.PageSql, CreatePageParameters(param, query.Window));
+
+            return new PagedResult<T>(items.AsList(), query.Window.PageNumber, query.Window.PageSize, total);
+        }
+
+        /// <summary>
+        /// Runs a script and returns every matching row (or the first <paramref name="top"/>) in the requested order.
+        /// CUSTOM_ORDER blocks are applied and CUSTOM_PAGING blocks are removed. When top is supplied, the script
+        /// must produce an ORDER BY (a CUSTOM_ORDER block with a {default} line, or an order by field).
+        /// </summary>
+        /// <typeparam name="T">The row type.</typeparam>
+        /// <param name="textOrScriptName">SQL text or the name and path of an embedded resource file.</param>
+        /// <param name="param">Query parameters, or null.</param>
+        /// <param name="orderByFieldName">A field name listed in the CUSTOM_ORDER block, or null for its {default}.</param>
+        /// <param name="orderByDirection">"asc" or "desc", or null for the block's default (then ascending).</param>
+        /// <param name="top">The maximum number of rows to return, or null for all rows. Not limited by MaxPageSize.</param>
+        public List<T> QuerySorted<T>(string textOrScriptName, object? param,
+            string? orderByFieldName, string? orderByDirection, int? top = null)
+        {
+            var sql = ScriptHelpers.BuildSortedQuery(SqlScriptLoader.LoadSqlScript(textOrScriptName),
+                orderByFieldName, orderByDirection, top);
+
+            return NativeConnection.Query<T>(sql, param, buffered: true).ToList();
+        }
+
+        /// <summary>
+        /// Runs a script and returns every matching row (or the first <paramref name="top"/>) in the requested order.
+        /// CUSTOM_ORDER blocks are applied and CUSTOM_PAGING blocks are removed. When top is supplied, the script
+        /// must produce an ORDER BY (a CUSTOM_ORDER block with a {default} line, or an order by field).
+        /// </summary>
+        /// <typeparam name="T">The row type.</typeparam>
+        /// <param name="textOrScriptName">SQL text or the name and path of an embedded resource file.</param>
+        /// <param name="param">Query parameters, or null.</param>
+        /// <param name="orderByFieldName">A field name listed in the CUSTOM_ORDER block, or null for its {default}.</param>
+        /// <param name="orderByDirection">"asc" or "desc", or null for the block's default (then ascending).</param>
+        /// <param name="top">The maximum number of rows to return, or null for all rows. Not limited by MaxPageSize.</param>
+        public async Task<List<T>> QuerySortedAsync<T>(string textOrScriptName, object? param,
+            string? orderByFieldName, string? orderByDirection, int? top = null)
+        {
+            var sql = ScriptHelpers.BuildSortedQuery(SqlScriptLoader.LoadSqlScript(textOrScriptName),
+                orderByFieldName, orderByDirection, top);
+
+            var rows = await NativeConnection.QueryAsync<T>(sql, param);
+            return rows.AsList();
+        }
+
+        private static DynamicParameters CreatePageParameters(object? param, ScriptHelpers.PageWindow window)
+        {
+            var parameters = new DynamicParameters();
+            parameters.AddDynamicParams(param);
+            parameters.Add(ScriptHelpers.PageOffsetParameterName, window.Offset, DbType.Int64);
+            parameters.Add(ScriptHelpers.PageSizeParameterName, window.PageSize, DbType.Int32);
+            return parameters;
+        }
+
+        #endregion
+
         #region Schema info operations.
 
         /// <summary>

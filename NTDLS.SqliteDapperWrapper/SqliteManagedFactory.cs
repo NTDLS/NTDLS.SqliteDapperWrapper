@@ -278,121 +278,121 @@ namespace NTDLS.SqliteDapperWrapper
         /// Queries the database using the given script name or SQL text and returns the results.
         /// </summary>
         public async Task<List<T>> QueryAsync<T>(string scriptName)
-            => await Ephemeral(DefaultConnectionString, async o => await o.QueryAsync<T>(scriptName));
+            => await EphemeralAsync(DefaultConnectionString, async o => await o.QueryAsync<T>(scriptName));
 
         /// <summary>
         /// Queries the database using the given script name or SQL text and returns the results.
         /// </summary>
         public async Task<List<T>> QueryAsync<T>(string scriptName, object param)
-            => await Ephemeral(DefaultConnectionString, async o => await o.QueryAsync<T>(scriptName, param));
+            => await EphemeralAsync(DefaultConnectionString, async o => await o.QueryAsync<T>(scriptName, param));
 
         /// <summary>
         /// Queries the database using the given script name or SQL text and returns the first result or throws an exception.
         /// </summary>
         public async Task<T> QueryFirstAsync<T>(string scriptName)
-            => await Ephemeral(DefaultConnectionString, async o => await o.QueryFirstAsync<T>(scriptName));
+            => await EphemeralAsync(DefaultConnectionString, async o => await o.QueryFirstAsync<T>(scriptName));
 
         /// <summary>
         /// Queries the database using the given script name or SQL text and returns the first result or a default value.
         /// </summary>
         public async Task<T> QueryFirstOrDefaultAsync<T>(string scriptName, T defaultValue)
-            => await Ephemeral(DefaultConnectionString, async o => await o.QueryFirstOrDefaultAsync<T>(scriptName)) ?? defaultValue;
+            => await EphemeralAsync(DefaultConnectionString, async o => await o.QueryFirstOrDefaultAsync<T>(scriptName)) ?? defaultValue;
 
         /// <summary>
         /// Queries the database using the given script name or SQL text and returns the first result or throws an exception.
         /// </summary>
         public async Task<T> QueryFirstAsync<T>(string scriptName, object param)
-            => await Ephemeral(DefaultConnectionString, async o => await o.QueryFirstAsync<T>(scriptName, param));
+            => await EphemeralAsync(DefaultConnectionString, async o => await o.QueryFirstAsync<T>(scriptName, param));
 
         /// <summary>
         /// Queries the database using the given script name or SQL text and returns the first result or a default value.
         /// </summary>
         public async Task<T> QueryFirstOrDefaultAsync<T>(string scriptName, object param, T defaultValue)
-            => await Ephemeral(DefaultConnectionString, async o => await o.QueryFirstOrDefaultAsync<T>(scriptName, param)) ?? defaultValue;
+            => await EphemeralAsync(DefaultConnectionString, async o => await o.QueryFirstOrDefaultAsync<T>(scriptName, param)) ?? defaultValue;
 
         /// <summary>
         /// Queries the database using the given script name or SQL text and returns a single value or throws an exception.
         /// </summary>
         public async Task<T> QuerySingleAsync<T>(string scriptName)
-            => await Ephemeral(DefaultConnectionString, async o => await o.QuerySingleAsync<T>(scriptName));
+            => await EphemeralAsync(DefaultConnectionString, async o => await o.QuerySingleAsync<T>(scriptName));
 
         /// <summary>
         /// Queries the database using the given script name or SQL text and returns a single value or throws an exception.
         /// </summary>
         public async Task<T> QuerySingleAsync<T>(string scriptName, object param)
-            => await Ephemeral(DefaultConnectionString, async o => await o.QuerySingleAsync<T>(scriptName, param));
+            => await EphemeralAsync(DefaultConnectionString, async o => await o.QuerySingleAsync<T>(scriptName, param));
 
         /// <summary>
         /// Queries the database using the given script name or SQL text and returns a single value or a default.
         /// </summary>
         public async Task<T> QuerySingleOrDefaultAsync<T>(string scriptName, T defaultValue)
-            => await Ephemeral(DefaultConnectionString, async o => await o.QuerySingleOrDefaultAsync<T>(scriptName, defaultValue));
+            => await EphemeralAsync(DefaultConnectionString, async o => await o.QuerySingleOrDefaultAsync<T>(scriptName, defaultValue));
 
         /// <summary>
         /// Queries the database using the given script name or SQL text and returns a single value or a default.
         /// </summary>
         public async Task<T> QuerySingleOrDefaultAsync<T>(string scriptName, object param, T defaultValue)
-            => await Ephemeral(DefaultConnectionString, async o => await o.QuerySingleOrDefaultAsync<T>(scriptName, param, defaultValue));
+            => await EphemeralAsync(DefaultConnectionString, async o => await o.QuerySingleOrDefaultAsync<T>(scriptName, param, defaultValue));
 
         /// <summary>
         /// Queries the database using the given script name or SQL text and returns a single value or a default.
         /// </summary>
         public async Task<T?> QuerySingleOrDefaultAsync<T>(string scriptName)
-            => await Ephemeral(DefaultConnectionString, async o => await o.QuerySingleOrDefaultAsync<T>(scriptName));
+            => await EphemeralAsync(DefaultConnectionString, async o => await o.QuerySingleOrDefaultAsync<T>(scriptName));
 
         /// <summary>
         /// Queries the database using the given script name or SQL text and returns a single value or a default.
         /// </summary>
         public async Task<T?> QuerySingleOrDefaultAsync<T>(string scriptName, object param)
-            => await Ephemeral(DefaultConnectionString, async o => await o.QuerySingleOrDefaultAsync<T>(scriptName, param));
+            => await EphemeralAsync(DefaultConnectionString, async o => await o.QuerySingleOrDefaultAsync<T>(scriptName, param));
 
         /// <summary>
         /// Queries the database using the given script name or SQL text and returns a single value or a default.
         /// </summary>
         public async Task<T?> QueryFirstOrDefaultAsync<T>(string scriptName)
-            => await Ephemeral(DefaultConnectionString, async o => await o.QueryFirstOrDefaultAsync<T>(scriptName));
+            => await EphemeralAsync(DefaultConnectionString, async o => await o.QueryFirstOrDefaultAsync<T>(scriptName));
 
         /// <summary>
         /// Queries the database using the given script name or SQL text and returns a single value or a default.
         /// </summary>
         public async Task<T?> QueryFirstOrDefaultAsync<T>(string scriptName, object param)
-            => await Ephemeral(DefaultConnectionString, async o => await o.QueryFirstOrDefaultAsync<T>(scriptName, param));
+            => await EphemeralAsync(DefaultConnectionString, async o => await o.QueryFirstOrDefaultAsync<T>(scriptName, param));
 
         /// <summary>
         /// Executes the given script name or SQL text on the database and does not return a result.
         /// </summary>
         public async Task ExecuteAsync(string scriptName)
-            => await Ephemeral(DefaultConnectionString, async o => await o.ExecuteAsync(scriptName));
+            => await EphemeralAsync(DefaultConnectionString, async o => await o.ExecuteAsync(scriptName));
 
         /// <summary>
         /// Executes the given script name or SQL text on the database and does not return a result.
         /// </summary>
         public async Task ExecuteAsync(string scriptName, object param)
-            => await Ephemeral(DefaultConnectionString, async o => await o.ExecuteAsync(scriptName, param));
+            => await EphemeralAsync(DefaultConnectionString, async o => await o.ExecuteAsync(scriptName, param));
 
         /// <summary>
         /// Queries the database using the given script name or SQL text and returns the scalar result.
         /// </summary>
         public async Task<T> ExecuteScalarAsync<T>(string scriptName, T defaultValue)
-            => await Ephemeral(DefaultConnectionString, async o => await o.ExecuteScalarAsync<T>(scriptName)) ?? defaultValue;
+            => await EphemeralAsync(DefaultConnectionString, async o => await o.ExecuteScalarAsync<T>(scriptName)) ?? defaultValue;
 
         /// <summary>
         /// Queries the database using the given script name or SQL text and returns the scalar result.
         /// </summary>
         public async Task<T> ExecuteScalarAsync<T>(string scriptName, object param, T defaultValue)
-            => await Ephemeral(DefaultConnectionString, async o => await o.ExecuteScalarAsync<T>(scriptName, param)) ?? defaultValue;
+            => await EphemeralAsync(DefaultConnectionString, async o => await o.ExecuteScalarAsync<T>(scriptName, param)) ?? defaultValue;
 
         /// <summary>
         /// Queries the database using the given script name or SQL text and returns the scalar result or throws an exception.
         /// </summary>
         public async Task<T?> ExecuteScalarAsync<T>(string scriptName)
-            => await Ephemeral(DefaultConnectionString, async o => await o.ExecuteScalarAsync<T>(scriptName));
+            => await EphemeralAsync(DefaultConnectionString, async o => await o.ExecuteScalarAsync<T>(scriptName));
 
         /// <summary>
         /// Queries the database using the given script name or SQL text and returns the scalar result or throws an exception.
         /// </summary>
         public async Task<T?> ExecuteScalarAsync<T>(string scriptName, object param)
-            => await Ephemeral(DefaultConnectionString, async o => await o.ExecuteScalarAsync<T>(scriptName, param));
+            => await EphemeralAsync(DefaultConnectionString, async o => await o.ExecuteScalarAsync<T>(scriptName, param));
 
         #endregion
 
@@ -476,6 +476,34 @@ namespace NTDLS.SqliteDapperWrapper
         /// <returns><see langword="true"/> if the specified index exists on the table; otherwise, <see langword="false"/>.</returns>
         public bool DoesIndexExist(string tableName, string indexName)
             => Ephemeral(DefaultConnectionString, o => o.DoesIndexExist(tableName, indexName));
+
+        #endregion
+
+        #region Custom ordering and paging.
+
+        /// <inheritdoc cref="SqliteManagedInstance.QueryPage{T}(string, object?, string?, string?, int?, int?)"/>
+        public PagedResult<T> QueryPage<T>(string textOrScriptName, object? param,
+            string? orderByFieldName, string? orderByDirection, int? pageSize, int? pageNumber)
+            => Ephemeral(DefaultConnectionString, o => o.QueryPage<T>(textOrScriptName, param,
+                orderByFieldName, orderByDirection, pageSize, pageNumber));
+
+        /// <inheritdoc cref="SqliteManagedInstance.QueryPageAsync{T}(string, object?, string?, string?, int?, int?)"/>
+        public async Task<PagedResult<T>> QueryPageAsync<T>(string textOrScriptName, object? param,
+            string? orderByFieldName, string? orderByDirection, int? pageSize, int? pageNumber)
+            => await EphemeralAsync(DefaultConnectionString, async o => await o.QueryPageAsync<T>(textOrScriptName, param,
+                orderByFieldName, orderByDirection, pageSize, pageNumber));
+
+        /// <inheritdoc cref="SqliteManagedInstance.QuerySorted{T}(string, object?, string?, string?, int?)"/>
+        public List<T> QuerySorted<T>(string textOrScriptName, object? param,
+            string? orderByFieldName, string? orderByDirection, int? top = null)
+            => Ephemeral(DefaultConnectionString, o => o.QuerySorted<T>(textOrScriptName, param,
+                orderByFieldName, orderByDirection, top));
+
+        /// <inheritdoc cref="SqliteManagedInstance.QuerySortedAsync{T}(string, object?, string?, string?, int?)"/>
+        public async Task<List<T>> QuerySortedAsync<T>(string textOrScriptName, object? param,
+            string? orderByFieldName, string? orderByDirection, int? top = null)
+            => await EphemeralAsync(DefaultConnectionString, async o => await o.QuerySortedAsync<T>(textOrScriptName, param,
+                orderByFieldName, orderByDirection, top));
 
         #endregion
     }
