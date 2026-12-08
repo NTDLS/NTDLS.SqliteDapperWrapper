@@ -17,7 +17,7 @@
 		<PackageReleaseNotes>
 			Dependency updates.
 		</PackageReleaseNotes>
-		<Version>1.4.6</Version>
+		<Version>1.5.0</Version>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<PackageTags>sqlite;dapper;managed;simple;</PackageTags>
 		<IncludeSymbols>True</IncludeSymbols>
@@ -46,7 +46,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Dapper" Version="2.1.89" />
+		<PackageReference Include="Dapper" Version="2.1.100" />
 		<PackageReference Include="Microsoft.Data.Sqlite.Core" Version="10.0.13" />
 		<PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="10.0.13" />
 		<PackageReference Include="NTDLS.EmbeddedResource" Version="1.0.6" />
